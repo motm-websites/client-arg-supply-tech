@@ -1,0 +1,3136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARG Supply Tech — Digital Procurement Solutions</title>
+  <meta name="description" content="ARG Supply Tech combines procurement expertise with digital technology to help organizations digitalize and optimize their purchasing function. Request a consultation today.">
+  <meta name="theme-color" content="#6e276c">
+  <meta property="og:title" content="ARG Supply Tech — Digital Procurement Solutions">
+  <meta property="og:description" content="ARG Supply Tech combines procurement expertise with digital technology to help organizations digitalize and optimize their purchasing function.">
+  <!-- DEPLOY STEP: replace content with absolute live URL -->
+  <meta property="og:url" content="">
+  <!-- DEPLOY STEP: replace content with absolute live URL to an OG image -->
+  <meta property="og:image" content="">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=bootstrap-icons:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Inline SVG favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%236e276c'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='system-ui' font-weight='700' font-size='18' fill='white'>A</text></svg>">
+
+  <style>
+    /* =====================================================
+       BRAND TOKENS & RESET
+    ===================================================== */
+    :root {
+      --brand-bg: #dee2e6;
+      --brand-fg: #161719;
+      --brand-accent: #6e276c;
+      --brand-accent-2: #ee3420;
+      --brand-accent-hover: #591f57;
+      --brand-accent-muted: rgba(110, 39, 108, 0.15);
+      --brand-panel: #ced4da;
+      --brand-panel-raised: #c8cdd2;
+      --brand-text-secondary: #4a4d52;
+      --brand-border: rgba(110, 39, 108, 0.18);
+      --brand-border-strong: rgba(110, 39, 108, 0.35);
+      --canvas-tinted: #d6dade;
+
+      --font-display: 'bootstrap-icons', system-ui, sans-serif;
+      --font-body: 'bootstrap-icons', system-ui, sans-serif;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+      --section-pad: clamp(4rem, 8vw, 7rem);
+      --content-max: 1200px;
+      --content-narrow: 720px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--brand-bg);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: fixed;
+      top: -100%;
+      left: 1rem;
+      z-index: 9999;
+      background: var(--brand-accent);
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 0 0 6px 6px;
+      font-weight: 600;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* =====================================================
+       TYPOGRAPHY SCALE
+    ===================================================== */
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-display);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; }
+    h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 700; }
+    h3 { font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 600; }
+    h4 { font-size: 1.05rem; font-weight: 600; }
+
+    p { max-width: 68ch; }
+
+    /* =====================================================
+       SHARED LAYOUT UTILITIES
+    ===================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 1rem;
+      background: var(--brand-accent-muted);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      border: 1px solid var(--brand-border);
+    }
+
+    .section-intro {
+      max-width: var(--content-narrow);
+      color: var(--brand-text-secondary);
+      font-size: 1.05rem;
+      margin-top: 1rem;
+    }
+
+    /* =====================================================
+       BUTTONS
+    ===================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.82rem 2rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out), border-color 0.22s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.22s var(--ease-out);
+      text-shadow: none;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #fff;
+      border-color: var(--brand-accent);
+      box-shadow: 0 4px 18px rgba(110, 39, 108, 0.28);
+    }
+    .btn-primary:hover, .btn-primary:focus-visible {
+      background: var(--brand-accent-hover);
+      border-color: var(--brand-accent-hover);
+      box-shadow: 0 6px 28px rgba(110, 39, 108, 0.38);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--brand-accent);
+      border-color: var(--brand-accent);
+    }
+    .btn-outline:hover, .btn-outline:focus-visible {
+      background: var(--brand-accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-color: rgba(255,255,255,0.35);
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover, .btn-ghost:focus-visible {
+      background: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.6);
+      transform: translateY(-2px);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brand-accent);
+      outline-offset: 3px;
+    }
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+    .reveal-delay-5 { transition-delay: 0.40s; }
+    .reveal-delay-6 { transition-delay: 0.48s; }
+
+    .reveal.in.reveal-delay-1,
+    .reveal.in.reveal-delay-2,
+    .reveal.in.reveal-delay-3,
+    .reveal.in.reveal-delay-4,
+    .reveal.in.reveal-delay-5,
+    .reveal.in.reveal-delay-6 {
+      transition-delay: 0s;
+    }
+
+    /* Staggered children */
+    .stagger > * {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+    }
+    .stagger.in > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.05s; }
+    .stagger.in > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.12s; }
+    .stagger.in > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.19s; }
+    .stagger.in > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.26s; }
+    .stagger.in > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.33s; }
+    .stagger.in > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.40s; }
+    .stagger.in > *:nth-child(7) { opacity: 1; transform: none; transition-delay: 0.47s; }
+
+    /* After entrance completes, clear stagger delays on hover targets */
+    .stagger.in > *:nth-child(n) {
+      transition-delay: 0s;
+    }
+    /* Re-apply stagger only until .in is added — CSS specificity trick */
+    .stagger:not(.in) > *:nth-child(1) { transition-delay: 0s; }
+    .stagger:not(.in) > *:nth-child(2) { transition-delay: 0.07s; }
+    .stagger:not(.in) > *:nth-child(3) { transition-delay: 0.14s; }
+    .stagger:not(.in) > *:nth-child(4) { transition-delay: 0.21s; }
+    .stagger:not(.in) > *:nth-child(5) { transition-delay: 0.28s; }
+    .stagger:not(.in) > *:nth-child(6) { transition-delay: 0.35s; }
+    .stagger:not(.in) > *:nth-child(7) { transition-delay: 0.42s; }
+
+    /* =====================================================
+       FIXED BACKGROUND ENVIRONMENT LAYER
+    ===================================================== */
+    .env-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 100% 0%, rgba(110, 39, 108, 0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 0% 100%, rgba(110, 39, 108, 0.04) 0%, transparent 70%);
+      animation: envDrift 60s ease-in-out infinite alternate;
+    }
+
+    @keyframes envDrift {
+      0%   { opacity: 0.8; }
+      50%  { opacity: 1; }
+      100% { opacity: 0.85; }
+    }
+
+    /* grain overlay */
+    .env-layer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* Ensure content sits above env layer */
+    main > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =====================================================
+       MARQUEE — INDUSTRIES / SERVICES STRIP
+    ===================================================== */
+    .marquee-strip {
+      background: var(--brand-accent);
+      color: rgba(255,255,255,0.92);
+      padding: 0.75rem 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .marquee-inner {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      flex-shrink: 0;
+    }
+
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-inner { animation: none; }
+    }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+    .page-hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: 80px; /* clear fixed header */
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .page-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(160deg, rgba(22, 23, 25, 0.72) 0%, rgba(22, 23, 25, 0.55) 50%, rgba(22, 23, 25, 0.82) 100%),
+        linear-gradient(to top, rgba(22, 23, 25, 0.9) 0%, transparent 60%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      flex: 1;
+      padding-bottom: clamp(3rem, 7vw, 6rem);
+    }
+
+    .page-hero-inner {
+      max-width: 760px;
+    }
+
+    .page-hero-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      background: rgba(110, 39, 108, 0.45);
+      border: 1px solid rgba(110, 39, 108, 0.5);
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.4rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .page-hero-inner h1 {
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(22, 23, 25, 0.7);
+      margin-bottom: 1.4rem;
+    }
+
+    .page-hero-inner h1 .accent-word {
+      color: var(--brand-accent);
+      text-shadow: 0 0 32px rgba(110, 39, 108, 0.5);
+    }
+
+    .hero-lede {
+      color: rgba(255,255,255,0.85);
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      max-width: 62ch;
+      line-height: 1.75;
+      margin-bottom: 2.2rem;
+      text-shadow: 0 1px 6px rgba(22, 23, 25, 0.6);
+    }
+
+    .page-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* Hero scroll cue */
+    .hero-scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      right: clamp(1.25rem, 4vw, 2.5rem);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.6;
+      animation: cuePulse 2.5s ease-in-out infinite;
+    }
+
+    .hero-scroll-cue span {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      writing-mode: vertical-rl;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(110,39,108,0.8));
+      animation: lineGrow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes cuePulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.75; }
+    }
+
+    @keyframes lineGrow {
+      0%, 100% { transform: scaleY(0.6); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+    }
+
+    /* =====================================================
+       PAIN POINTS SECTION
+    ===================================================== */
+    #pain-points {
+      padding: var(--section-pad) 0;
+      background: var(--canvas-tinted);
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .pain-card {
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: 10px;
+      padding: 1.8rem;
+      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out), border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pain-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--brand-accent);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .pain-card:hover {
+      box-shadow: 0 8px 32px rgba(110, 39, 108, 0.12);
+      transform: translateY(-3px);
+      border-color: var(--brand-border-strong);
+    }
+
+    .pain-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .pain-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.65rem;
+      color: var(--brand-fg);
+    }
+
+    .pain-card p {
+      font-size: 0.9rem;
+      color: var(--brand-text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =====================================================
+       POSITIONING / VALUE PROP
+    ===================================================== */
+    #positioning-overview {
+      padding: var(--section-pad) 0;
+    }
+
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: stretch;
+      margin-top: 3rem;
+    }
+
+    .split-image-col {
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .split-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .split-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    .split-content-col p {
+      color: var(--brand-text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .value-highlight-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .value-highlight-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .value-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--brand-accent-muted);
+      border: 1.5px solid var(--brand-border-strong);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .value-check svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .value-highlight-item span {
+      font-size: 0.92rem;
+      color: var(--brand-fg);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .split-band {
+        grid-template-columns: 1fr;
+      }
+      .split-image-col {
+        min-height: 260px;
+      }
+    }
+
+    /* =====================================================
+       SERVICES GRID
+    ===================================================== */
+    #services {
+      padding: var(--section-pad) 0;
+      background: var(--canvas-tinted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: 12px;
+      padding: 2rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out), border-color 0.25s;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 12px 40px rgba(110, 39, 108, 0.14);
+      transform: translateY(-4px);
+      border-color: var(--brand-border-strong);
+    }
+
+    .service-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--brand-accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.75rem;
+      color: var(--brand-fg);
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--brand-text-secondary);
+      line-height: 1.65;
+    }
+
+    .service-card-accent {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .service-card:hover .service-card-accent {
+      transform: scaleX(1);
+    }
+
+    /* =====================================================
+       MID CTA BAND
+    ===================================================== */
+    #mid-cta {
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+      background: var(--brand-accent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #mid-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 100% at 50% 100%, rgba(0,0,0,0.2) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 100% 0%, rgba(255,255,255,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .mid-cta-inner {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .mid-cta-inner h2 {
+      color: #fff;
+      margin-bottom: 1.2rem;
+    }
+
+    .mid-cta-inner p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.02rem;
+      max-width: 56ch;
+      margin: 0 auto 2.2rem;
+    }
+
+    /* =====================================================
+       PROOF METRICS / STATS BAR
+    ===================================================== */
+    #proof-metrics {
+      padding: var(--section-pad) 0;
+    }
+
+    .stats-heading-block {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3rem;
+    }
+
+    .stats-heading-block h2 { margin-bottom: 0.8rem; }
+
+    .stats-heading-block p {
+      color: var(--brand-text-secondary);
+      max-width: 56ch;
+      margin: 0 auto;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0;
+      border: 1px solid var(--brand-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .stat-item {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-right: 1px solid var(--brand-border);
+      border-bottom: 1px solid var(--brand-border);
+      background: var(--brand-bg);
+      transition: background 0.22s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--brand-accent-muted);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .stat-item:hover::before { transform: scaleY(1); }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--brand-accent);
+      display: block;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--brand-text-secondary);
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =====================================================
+       HOW IT WORKS — PROCESS STEPS
+    ===================================================== */
+    #how-it-works {
+      padding: var(--section-pad) 0;
+      background: var(--canvas-tinted);
+    }
+
+    .process-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .process-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .process-step {
+      display: flex;
+      gap: 1.4rem;
+      position: relative;
+      padding-bottom: 2rem;
+    }
+
+    .process-step:last-child { padding-bottom: 0; }
+
+    .step-spine {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 1;
+      transition: box-shadow 0.25s;
+    }
+
+    .process-step:hover .step-num {
+      box-shadow: 0 0 0 6px rgba(110, 39, 108, 0.15);
+    }
+
+    .step-line {
+      width: 1px;
+      flex: 1;
+      background: var(--brand-border-strong);
+      margin: 4px 0;
+    }
+
+    .process-step:last-child .step-line { display: none; }
+
+    .step-body h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      padding-top: 0.5rem;
+    }
+
+    .step-body p {
+      font-size: 0.87rem;
+      color: var(--brand-text-secondary);
+      line-height: 1.65;
+    }
+
+    .process-image {
+      position: sticky;
+      top: 100px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .process-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .process-layout { grid-template-columns: 1fr; }
+      .process-image { position: relative; top: auto; }
+    }
+
+    /* =====================================================
+       DIFFERENTIATORS
+    ===================================================== */
+    #differentiators {
+      padding: var(--section-pad) 0;
+    }
+
+    .diff-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-bottom: 3rem;
+    }
+
+    .diff-header-image {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .diff-header-image img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .diff-item {
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: 10px;
+      padding: 1.6rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: box-shadow 0.22s var(--ease-out), border-color 0.22s;
+    }
+
+    .diff-item:hover {
+      box-shadow: 0 6px 24px rgba(110, 39, 108, 0.1);
+      border-color: var(--brand-border-strong);
+    }
+
+    .diff-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--brand-accent-muted);
+      border: 1px solid var(--brand-border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .diff-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--brand-accent);
+    }
+
+    .diff-text h4 { margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .diff-text p { font-size: 0.85rem; color: var(--brand-text-secondary); line-height: 1.6; }
+
+    @media (max-width: 768px) {
+      .diff-header { grid-template-columns: 1fr; }
+    }
+
+    /* =====================================================
+       CLIENT OUTCOMES / CASE HIGHLIGHTS
+    ===================================================== */
+    #client-outcomes {
+      padding: var(--section-pad) 0;
+      background: var(--canvas-tinted);
+    }
+
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .outcome-card {
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.25s var(--ease-out), transform 0.25s;
+    }
+
+    .outcome-card:hover {
+      box-shadow: 0 10px 40px rgba(110, 39, 108, 0.13);
+      transform: translateY(-3px);
+    }
+
+    .outcome-img {
+      height: 180px;
+      overflow: hidden;
+    }
+
+    .outcome-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .outcome-card:hover .outcome-img img {
+      transform: scale(1.04);
+    }
+
+    .outcome-body {
+      padding: 1.6rem;
+    }
+
+    .outcome-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .outcome-body h3 { font-size: 1rem; margin-bottom: 0.65rem; }
+    .outcome-body p { font-size: 0.87rem; color: var(--brand-text-secondary); line-height: 1.65; }
+
+    /* =====================================================
+       LEADERSHIP
+    ===================================================== */
+    #leadership {
+      padding: var(--section-pad) 0;
+    }
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      max-width: 820px;
+    }
+
+    .leader-card {
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: box-shadow 0.25s var(--ease-out);
+    }
+
+    .leader-card:hover {
+      box-shadow: 0 10px 40px rgba(110, 39, 108, 0.13);
+    }
+
+    .leader-photo {
+      height: 240px;
+      background: var(--brand-panel);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .leader-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .leader-photo-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: linear-gradient(to top, var(--brand-bg), transparent);
+    }
+
+    .leader-info {
+      padding: 1.4rem 1.6rem 1.8rem;
+    }
+
+    .leader-info h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .leader-role {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.9rem;
+    }
+
+    .leader-info p {
+      font-size: 0.86rem;
+      color: var(--brand-text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =====================================================
+       INDUSTRIES CALLOUT
+    ===================================================== */
+    #industries {
+      padding: var(--section-pad) 0;
+      background: var(--canvas-tinted);
+    }
+
+    .industries-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .industries-content p {
+      color: var(--brand-text-secondary);
+      font-size: 0.97rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .industries-image {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 48px rgba(22, 23, 25, 0.12);
+    }
+
+    .industries-image img {
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 768px) {
+      .industries-layout { grid-template-columns: 1fr; }
+    }
+
+    /* =====================================================
+       CONTACT FORM SECTION
+    ===================================================== */
+    #contact-form {
+      padding: var(--section-pad) 0;
+      background: var(--brand-fg);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact-form::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 0% 0%, rgba(110, 39, 108, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 60% at 100% 100%, rgba(110, 39, 108, 0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-sidebar .section-label {
+      background: rgba(110, 39, 108, 0.3);
+      border-color: rgba(110, 39, 108, 0.45);
+      color: rgba(255,255,255,0.9);
+    }
+
+    .contact-sidebar h2 {
+      color: #fff;
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-sidebar p {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .contact-details {
+      margin-top: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .contact-detail-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(110, 39, 108, 0.35);
+      border: 1px solid rgba(110, 39, 108, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: rgba(255,255,255,0.85);
+    }
+
+    .contact-detail-item a,
+    .contact-detail-item span {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+      transition: color 0.2s;
+    }
+
+    .contact-detail-item a:hover { color: #fff; }
+
+    /* Form */
+    .contact-form-card {
+      background: var(--brand-bg);
+      border-radius: 14px;
+      padding: clamp(2rem, 4vw, 3rem);
+      box-shadow: 0 20px 80px rgba(0,0,0,0.3);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--brand-fg);
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--brand-fg);
+      background: var(--brand-bg);
+      border: 1.5px solid var(--brand-border-strong);
+      border-radius: 7px;
+      padding: 0.72rem 1rem;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: #9aa0a8;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(110, 39, 108, 0.12);
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.6;
+    }
+
+    .form-submit-row {
+      margin-top: 0.5rem;
+    }
+
+    .form-submit-row .btn {
+      width: 100%;
+    }
+
+    .form-message {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .form-message.success {
+      background: rgba(110, 39, 108, 0.1);
+      border: 1px solid var(--brand-border-strong);
+      color: var(--brand-accent);
+      display: block;
+    }
+
+    .form-message.error {
+      background: rgba(238, 52, 32, 0.08);
+      border: 1px solid rgba(238, 52, 32, 0.3);
+      color: var(--brand-accent-2);
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* =====================================================
+       INTERACTIVE MOMENT — PROCUREMENT PRESSURE DIAL
+    ===================================================== */
+    .interactive-moment {
+      padding: clamp(3rem, 6vw, 5rem) 0;
+      background: var(--brand-fg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .interactive-moment::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 100% at 50% 50%, rgba(110, 39, 108, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .interactive-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .interactive-inner .section-label {
+      background: rgba(110, 39, 108, 0.3);
+      border-color: rgba(110, 39, 108, 0.5);
+      color: rgba(255,255,255,0.85);
+    }
+
+    .interactive-inner h2 {
+      color: #fff;
+      margin-bottom: 0.9rem;
+    }
+
+    .interactive-inner p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+      margin: 0 auto 2rem;
+    }
+
+    .hold-dial {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(110, 39, 108, 0.15);
+      border: 2px solid rgba(110, 39, 108, 0.4);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      touch-action: none;
+    }
+
+    .hold-dial:hover {
+      border-color: rgba(110, 39, 108, 0.7);
+      box-shadow: 0 0 32px rgba(110, 39, 108, 0.3);
+    }
+
+    .hold-dial svg.dial-ring {
+      position: absolute;
+      inset: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .dial-track {
+      fill: none;
+      stroke: rgba(110, 39, 108, 0.2);
+      stroke-width: 3;
+    }
+
+    .dial-progress {
+      fill: none;
+      stroke: var(--brand-accent);
+      stroke-width: 3;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
+    .dial-label {
+      text-align: center;
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .dial-label-main {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .dial-pct {
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: block;
+      color: var(--brand-accent);
+      line-height: 1.1;
+      margin-top: 0.2rem;
+    }
+
+    .hold-hint {
+      margin-top: 1.2rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.06em;
+    }
+
+    .hold-result {
+      margin-top: 2rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .hold-result.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .hold-result p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      margin: 0 auto;
+    }
+
+    .hold-result strong {
+      color: #fff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hold-dial .dial-progress {
+        stroke-dashoffset: 0 !important;
+      }
+      .hold-result {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* =====================================================
+       RESPONSIVE HELPERS
+    ===================================================== */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.95rem; }
+      h2 { font-size: 1.5rem; }
+
+      .pain-grid,
+      .services-grid,
+      .outcomes-grid,
+      .diff-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-height: 560px) {
+      .hero-scroll-cue { display: none; }
+    }
+
+    /* =====================================================
+       REDUCED MOTION — COMPLETE OVERRIDE
+    ===================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
+      }
+
+      .reveal { opacity: 1; transform: none; }
+      .stagger > * { opacity: 1; transform: none; }
+      .env-layer { animation: none; }
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--brand-bg, #dee2e6);
+      border-bottom: 2px solid transparent;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      font-family: var(--font-body, system-ui, sans-serif);
+    }
+
+    #nav.scrolled {
+      background: var(--brand-bg, #dee2e6);
+      border-bottom-color: var(--brand-accent, #6e276c);
+      box-shadow: 0 2px 24px rgba(110, 39, 108, 0.12);
+    }
+
+    #nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 72px;
+      gap: 1.5rem;
+    }
+
+    #nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      height: 48px;
+      text-decoration: none;
+    }
+
+    #nav-logo img {
+      height: 100%;
+      width: auto;
+      max-width: 200px;
+      object-fit: contain;
+      display: block;
+    }
+
+    #nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    #nav-links li a {
+      display: block;
+      padding: 0.4rem 0.55rem;
+      font-size: 0.775rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--brand-fg, #161719);
+      text-decoration: none;
+      border-radius: 4px;
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    #nav-links li a:hover {
+      color: var(--brand-accent, #6e276c);
+      background: rgba(110, 39, 108, 0.07);
+    }
+
+    #nav-links li a.nav-active {
+      color: var(--brand-accent, #6e276c);
+    }
+
+    #nav-cta {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    #nav-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.25rem;
+      background: var(--brand-accent, #6e276c);
+      color: #fff;
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      border: 2px solid var(--brand-accent, #6e276c);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    #nav-cta a:hover {
+      background: var(--brand-accent-2, #ee3420);
+      border-color: var(--brand-accent-2, #ee3420);
+      color: #fff;
+    }
+
+    /* Hamburger */
+    #nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    #nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--brand-fg, #161719);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+
+    #nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    #nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    #nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile drawer */
+    #nav-drawer {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--brand-bg, #dee2e6);
+      border-top: 1px solid rgba(110, 39, 108, 0.15);
+      box-shadow: 0 8px 32px rgba(22, 23, 25, 0.12);
+      padding: 1rem 2rem 1.5rem;
+      z-index: 999;
+    }
+
+    #nav-drawer.open {
+      display: block;
+    }
+
+    #nav-drawer ul {
+      list-style: none;
+      margin: 0 0 1rem;
+      padding: 0;
+    }
+
+    #nav-drawer ul li a {
+      display: block;
+      padding: 0.65rem 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--brand-fg, #161719);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(110, 39, 108, 0.1);
+      transition: color 0.2s ease;
+    }
+
+    #nav-drawer ul li:last-child a {
+      border-bottom: none;
+    }
+
+    #nav-drawer ul li a:hover,
+    #nav-drawer ul li a.nav-active {
+      color: var(--brand-accent, #6e276c);
+    }
+
+    #nav-drawer-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.75rem 1.5rem;
+      background: var(--brand-accent, #6e276c);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      border: 2px solid var(--brand-accent, #6e276c);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    #nav-drawer-cta a:hover {
+      background: var(--brand-accent-2, #ee3420);
+      border-color: var(--brand-accent-2, #ee3420);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1200px) {
+      #nav-links li a {
+        font-size: 0.7rem;
+        padding: 0.4rem 0.4rem;
+      }
+    }
+
+    @media (max-width: 960px) {
+      #nav-links,
+      #nav-cta {
+        display: none;
+      }
+
+      #nav-hamburger {
+        display: flex;
+      }
+
+      #nav-inner {
+        padding: 0 1.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #nav-inner {
+        padding: 0 1rem;
+      }
+
+      #nav-drawer {
+        padding: 1rem 1rem 1.5rem;
+      }
+    }
+  </style>
+
+  <div id="nav-inner">
+    <a id="nav-logo" href="/" aria-label="ARG Supply Tech — Home">
+      <img
+        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/arg-supply-tech.png"
+        alt="ARG Supply Tech"
+      >
+    </a>
+
+    <ul id="nav-links" role="list">
+      <li><a href="#pain-points">The Problem</a></li>
+      <li><a href="#positioning-overview">Our Approach</a></li>
+      <li><a href="#services">Solutions</a></li>
+      <li><a href="#proof-metrics">Impact Numbers</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#differentiators">Why ARG</a></li>
+      <li><a href="#client-outcomes">Client Results</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#contact-form">Contact Us</a></li>
+    </ul>
+
+    <div id="nav-cta">
+      <a href="#contact-form">Get in Touch</a>
+    </div>
+
+    <button id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="nav-drawer" role="dialog" aria-label="Mobile navigation">
+    <ul role="list">
+      <li><a href="#pain-points">The Problem</a></li>
+      <li><a href="#positioning-overview">Our Approach</a></li>
+      <li><a href="#services">Solutions</a></li>
+      <li><a href="#proof-metrics">Impact Numbers</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#differentiators">Why ARG</a></li>
+      <li><a href="#client-outcomes">Client Results</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#contact-form">Contact Us</a></li>
+    </ul>
+    <div id="nav-drawer-cta">
+      <a href="#contact-form">Get in Touch</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Scroll state
+      var nav = document.getElementById('nav');
+      var lastScroll = 0;
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY || window.pageYOffset;
+        if (y > 40) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+        lastScroll = y;
+      }, { passive: true });
+
+      // Hamburger toggle
+      var hamburger = document.getElementById('nav-hamburger');
+      var drawer = document.getElementById('nav-drawer');
+      hamburger.addEventListener('click', function () {
+        var isOpen = drawer.classList.contains('open');
+        if (isOpen) {
+          drawer.classList.remove('open');
+          hamburger.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+        } else {
+          drawer.classList.add('open');
+          hamburger.classList.add('open');
+          hamburger.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      // Close drawer on link click
+      var drawerLinks = drawer.querySelectorAll('a');
+      drawerLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          drawer.classList.remove('open');
+          hamburger.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Smooth scroll for all in-page anchor links
+      document.addEventListener('click', function (e) {
+        var target = e.target.closest('a[href^="#"]');
+        if (!target) return;
+        var hash = target.getAttribute('href');
+        if (hash === '#') return;
+        var el = document.querySelector(hash);
+        if (!el) return;
+        e.preventDefault();
+        var navHeight = nav.offsetHeight || 72;
+        var top = el.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      });
+
+      // Active link highlight by current page path (neutral on all for single-page)
+      var path = window.location.pathname.replace(/\/$/, '') || '/';
+      var allLinks = document.querySelectorAll('#nav-links a, #nav-drawer ul a');
+      allLinks.forEach(function (link) {
+        var href = link.getAttribute('href');
+        if (!href || href.startsWith('#')) return;
+        var linkPath = href.replace(/\/$/, '') || '/';
+        if (linkPath === path) {
+          link.classList.add('nav-active');
+        }
+      });
+    })();
+  </script>
+</nav>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Fixed background environment layer -->
+  <div class="env-layer" aria-hidden="true"></div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ================================================
+         HERO
+    ================================================= -->
+    <section class="page-hero" id="hero" aria-label="ARG Supply Tech — Digital Procurement Solutions">
+      <div class="page-hero-bg" aria-hidden="true">
+        <img
+          src="assets/hero-procurement-digital.jpg"
+          alt="Modern procurement team working in a digital office environment with analytics dashboards"
+          fetchpriority="high"
+          loading="eager"
+        >
+      </div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+
+      <div class="page-hero-content container">
+        <div class="page-hero-inner">
+          <p class="page-hero-kicker" aria-hidden="true">Digital Procurement Solutions</p>
+
+          <h1>
+            Digitalize Your Purchasing Function.<br>
+            Drive <span class="accent-word">Measurable Results.</span>
+          </h1>
+
+          <p class="hero-lede">
+            Procurement leaders face mounting pressure to cut costs, accelerate sourcing cycles, and justify every rupee spent. ARG Supply Tech gives you the technology and the expertise to do it.
+          </p>
+
+          <div class="page-hero-actions">
+            <a href="#contact-form" class="btn btn-primary">Request a Consultation</a>
+            <a href="#services" class="btn btn-ghost">Explore Solutions</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <div class="hero-scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ================================================
+         MARQUEE — SERVICES STRIP
+    ================================================= -->
+    <div class="marquee-strip" aria-label="Our procurement solutions">
+      <div class="marquee-inner" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-item">Procurement Consulting<span class="marquee-dot"></span></span>
+          <span class="marquee-item">eSourcing<span class="marquee-dot"></span></span>
+          <span class="marquee-item">eAuction<span class="marquee-dot"></span></span>
+          <span class="marquee-item">eRFQ<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Spend Analytics<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Digital Procurement Platform<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Supplier Management<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Cost Reduction<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Workflow Automation<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Spend Visibility<span class="marquee-dot"></span></span>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <span class="marquee-item">Procurement Consulting<span class="marquee-dot"></span></span>
+          <span class="marquee-item">eSourcing<span class="marquee-dot"></span></span>
+          <span class="marquee-item">eAuction<span class="marquee-dot"></span></span>
+          <span class="marquee-item">eRFQ<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Spend Analytics<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Digital Procurement Platform<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Supplier Management<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Cost Reduction<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Workflow Automation<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Spend Visibility<span class="marquee-dot"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================
+         PAIN POINTS
+    ================================================= -->
+    <section id="pain-points" aria-labelledby="pain-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">The Problem</span>
+          <h2 id="pain-heading">Procurement Is Harder Than It Needs to Be</h2>
+          <p class="section-intro">Most procurement teams are not short of effort. They are short of time, visibility, and the right tools. The challenges below are ones we hear from procurement leaders every day.</p>
+        </div>
+
+        <div class="pain-grid stagger">
+          <article class="pain-card">
+            <h3>Too Much Time on Quotation Management</h3>
+            <p>Collecting, formatting, and comparing multiple supplier quotations for every purchase consumes hours that your team cannot afford to lose. The volume of routine work crowds out strategic thinking.</p>
+          </article>
+          <article class="pain-card">
+            <h3>Approvals That Never Seem to End</h3>
+            <p>Even when a supplier comes in with a lower price, the decision still triggers multiple rounds of internal validation before anyone can move forward. Speed is lost at every approval gate.</p>
+          </article>
+          <article class="pain-card">
+            <h3>Manual Processes That Slow Everything Down</h3>
+            <p>When purchasing workflows run on spreadsheets, emails, and phone calls, bid comparisons take days, approvals pile up, and business operations feel the delay.</p>
+          </article>
+          <article class="pain-card">
+            <h3>No Clear Picture of Where Money Is Going</h3>
+            <p>Without structured spend data, it is genuinely difficult to identify which categories are overspending, which suppliers are underperforming, and where the real savings opportunities sit.</p>
+          </article>
+          <article class="pain-card">
+            <h3>The Lowest Price Is Not Always the Best Value</h3>
+            <p>A supplier who wins on price but responds slowly, delivers inconsistently, or requires constant follow-up creates hidden costs that erode the savings you thought you had secured.</p>
+          </article>
+          <article class="pain-card">
+            <h3>Long Sourcing Cycles That Eat Into Savings</h3>
+            <p>When sourcing rounds drag on for weeks, the commercial advantage of a better supplier price is partially lost to the time and resource cost of getting there.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         POSITIONING / VALUE PROPOSITION
+    ================================================= -->
+    <section id="positioning-overview" aria-labelledby="positioning-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Our Approach</span>
+          <h2 id="positioning-heading">Technology and Expertise, Working Together</h2>
+        </div>
+
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img
+              src="assets/services-platform-interface.jpg"
+              alt="Procurement platform dashboard on a laptop in a professional workspace"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="split-content-col reveal reveal-delay-2">
+            <p>There is no shortage of procurement software in the market. What is harder to find is a partner who understands procurement deeply enough to know which problems the technology is actually solving.</p>
+            <p>ARG Supply Tech is built on the combination of both. Our team brings real procurement, sourcing, and supply chain experience to every engagement. We use that experience to identify where your purchasing function has genuine room to improve, and then we deploy digital tools that make that improvement measurable and repeatable.</p>
+            <p>This is not a product demonstration followed by a license agreement. It is a structured process of identifying improvement opportunities, introducing the right digital capabilities, and staying alongside your team as outcomes take shape.</p>
+
+            <ul class="value-highlight-list">
+              <li class="value-highlight-item">
+                <span class="value-check" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M2 6l3 3 5-5" stroke="#6e276c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>Spend is visible and structured across every category</span>
+              </li>
+              <li class="value-highlight-item">
+                <span class="value-check" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M2 6l3 3 5-5" stroke="#6e276c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>Competition among suppliers is structured and transparent</span>
+              </li>
+              <li class="value-highlight-item">
+                <span class="value-check" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M2 6l3 3 5-5" stroke="#6e276c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>Every approval is traceable, every decision defensible</span>
+              </li>
+              <li class="value-highlight-item">
+                <span class="value-check" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M2 6l3 3 5-5" stroke="#6e276c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>Outcomes are measurable and repeatable over time</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         SERVICES GRID
+    ================================================= -->
+    <section id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Solutions</span>
+          <h2 id="services-heading">Our Core Solutions</h2>
+          <p class="section-intro">ARG Supply Tech offers six integrated capabilities that cover the full spectrum of procurement digitalization. Each one is designed to address a specific gap in the purchasing function and deliver a result you can measure.</p>
+        </div>
+
+        <div class="services-grid stagger">
+          <article class="service-card">
+            <span class="service-num">01</span>
+            <h3>Procurement Consulting and Advisory</h3>
+            <p>Before any technology is introduced, we assess your current purchasing function to identify where inefficiencies, risks, and savings opportunities exist. Our advisory work is grounded in hands-on procurement experience, not generic frameworks. You get a clear picture of where you are, where you should be, and how to close the gap.</p>
+            <div class="service-card-accent" aria-hidden="true"></div>
+          </article>
+          <article class="service-card">
+            <span class="service-num">02</span>
+            <h3>eSourcing</h3>
+            <p>Our eSourcing platform brings structure and discipline to the supplier selection process. Instead of managing requests and responses across emails and spreadsheets, procurement teams work from a single, controlled environment where bids are comparable, timelines are enforced, and the audit trail is complete.</p>
+            <div class="service-card-accent" aria-hidden="true"></div>
+          </article>
+          <article class="service-card">
+            <span class="service-num">03</span>
+            <h3>eAuction</h3>
+            <p>Structured competitive auctions create real-time commercial pressure that drives better prices than traditional negotiation rounds. With 5,000+ auctions conducted and 3,000+ suppliers participated across our engagements, we understand how to design auction events that improve outcomes while keeping the process fair and fully transparent.</p>
+            <div class="service-card-accent" aria-hidden="true"></div>
+          </article>
+          <article class="service-card">
+            <span class="service-num">04</span>
+            <h3>eRFQ</h3>
+            <p>Issuing and managing requests for quotation manually is one of the most time-consuming parts of procurement. Our eRFQ module brings that process online, standardizes how suppliers respond, and compresses the time from issue to decision. In documented client use, the RFQ cycle has been reduced from 30 days to 7 days.</p>
+            <div class="service-card-accent" aria-hidden="true"></div>
+          </article>
+          <article class="service-card">
+            <span class="service-num">05</span>
+            <h3>Spend Analytics</h3>
+            <p>You cannot improve what you cannot see. Our spend analytics capability structures your purchasing data so that category performance, supplier concentration, budget variances, and savings opportunities become visible and specific. Procurement decisions made with clean data are consistently better than those made without it.</p>
+            <div class="service-card-accent" aria-hidden="true"></div>
+          </article>
+          <article class="service-card">
+            <span class="service-num">06</span>
+            <h3>Digital Procurement Platform</h3>
+            <p>All six capabilities are available through a unified digital procurement platform that standardizes workflows, enforces approvals, and maintains complete process transparency. It is practical and intuitive, built to work in complex procurement environments, not just straightforward ones.</p>
+            <div class="service-card-accent" aria-hidden="true"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         MID CTA BAND
+    ================================================= -->
+    <section id="mid-cta" aria-label="Book a procurement assessment">
+      <div class="container">
+        <div class="mid-cta-inner reveal">
+          <h2>Find Out Where Your Procurement Can Improve</h2>
+          <p>A free procurement assessment is a practical first step, not a commitment. In a focused conversation, we will identify the specific areas where your purchasing function has the most to gain from digitalization and structured sourcing. No obligation, no pressure.</p>
+          <a href="#contact-form" class="btn btn-ghost">Book a Free Procurement Assessment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         PROOF METRICS / STATS BAR
+    ================================================= -->
+    <section id="proof-metrics" aria-labelledby="proof-heading">
+      <div class="container">
+        <div class="stats-heading-block reveal">
+          <span class="section-label">Impact Numbers</span>
+          <h2 id="proof-heading">The Results Speak for Themselves</h2>
+          <p>Across more than three decades of procurement and industry experience, ARG Supply Tech has built a track record that procurement leaders can evaluate on its merits.</p>
+        </div>
+
+        <div class="stats-grid stagger">
+          <div class="stat-item">
+            <span class="stat-value">30+</span>
+            <span class="stat-label">Years of industry and procurement experience</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">5,000+</span>
+            <span class="stat-label">Auctions conducted across client engagements</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">3,000+</span>
+            <span class="stat-label">Suppliers participated in sourcing events</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">₹50 Cr+</span>
+            <span class="stat-label">Procurement savings delivered</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">10–25%</span>
+            <span class="stat-label">Procurement cost reduction benchmark</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">40%</span>
+            <span class="stat-label">Faster sourcing cycles benchmark</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Process transparency benchmark</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         INTERACTIVE MOMENT — HOLD TO FEEL THE PRESSURE
+    ================================================= -->
+    <section class="interactive-moment" aria-labelledby="interactive-heading">
+      <div class="container">
+        <div class="interactive-inner">
+          <span class="section-label">Experience It</span>
+          <h2 id="interactive-heading">Feel the Pressure of Competitive Sourcing</h2>
+          <p>Hold the dial to simulate what structured supplier competition feels like, where every second of pressure translates to commercial advantage.</p>
+
+          <div
+            class="hold-dial"
+            id="holdDial"
+            role="button"
+            aria-label="Hold to experience procurement pressure simulation"
+            tabindex="0"
+          >
+            <svg class="dial-ring" viewBox="0 0 172 172" aria-hidden="true">
+              <circle class="dial-track" cx="86" cy="86" r="78"/>
+              <circle class="dial-progress" id="dialProgress" cx="86" cy="86" r="78"
+                stroke-dasharray="490"
+                stroke-dashoffset="490"/>
+            </svg>
+            <div class="dial-label">
+              <span class="dial-label-main">Hold</span>
+              <span class="dial-pct" id="dialPct">0%</span>
+            </div>
+          </div>
+
+          <p class="hold-hint" aria-live="polite" id="holdHint">Press and hold to start</p>
+
+          <div class="hold-result" id="holdResult" aria-live="polite">
+            <p><strong>That is what structured competition delivers.</strong> ARG's eAuction platform applies this commercial pressure systematically — for every category, every time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         HOW IT WORKS
+    ================================================= -->
+    <section id="how-it-works" aria-labelledby="hiw-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">How It Works</span>
+          <h2 id="hiw-heading">How We Work With You</h2>
+          <p class="section-intro">The path from initial inquiry to measurable procurement improvement follows a clear sequence. Each step is designed to reduce risk, build confidence, and produce outcomes your team can see.</p>
+        </div>
+
+        <div class="process-layout">
+          <div class="process-steps-list stagger">
+            <div class="process-step">
+              <div class="step-spine" aria-hidden="true">
+                <div class="step-num">1</div>
+                <div class="step-line"></div>
+              </div>
+              <div class="step-body">
+                <h3>Procurement Assessment</h3>
+                <p>We begin with a structured review of your current purchasing function. This covers your sourcing processes, approval workflows, spend visibility, and supplier management. The output is a clear view of where the gaps are and where the highest-value improvement opportunities exist.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-spine" aria-hidden="true">
+                <div class="step-num">2</div>
+                <div class="step-line"></div>
+              </div>
+              <div class="step-body">
+                <h3>Solution Design</h3>
+                <p>Based on the assessment, we identify which combination of our capabilities best fits your situation. We do not recommend a fixed package. We design an approach around your specific procurement environment.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-spine" aria-hidden="true">
+                <div class="step-num">3</div>
+                <div class="step-line"></div>
+              </div>
+              <div class="step-body">
+                <h3>Platform Deployment</h3>
+                <p>We deploy the digital procurement platform and configure it to match your workflows, approval structures, and supplier base. Our team brings practical implementation experience, so the rollout is structured and your team is equipped from day one.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-spine" aria-hidden="true">
+                <div class="step-num">4</div>
+                <div class="step-line"></div>
+              </div>
+              <div class="step-body">
+                <h3>Sourcing Execution</h3>
+                <p>With the platform in place, we support your team through the first sourcing events. This is where spend data begins to accumulate, competitive pressure takes effect, and cycle times start to compress.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-spine" aria-hidden="true">
+                <div class="step-num">5</div>
+                <div class="step-line"></div>
+              </div>
+              <div class="step-body">
+                <h3>Ongoing Advisory</h3>
+                <p>As your spend data builds and your team gains confidence with the tools, our advisory team continues to identify new opportunities, refine supplier strategies, and help you extract more value from your purchasing function over time.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-image reveal reveal-delay-2">
+            <img
+              src="assets/how-it-works-consulting.jpg"
+              alt="Procurement consultants reviewing analytics reports in a meeting"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         DIFFERENTIATORS
+    ================================================= -->
+    <section id="differentiators" aria-labelledby="diff-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Why ARG</span>
+          <h2 id="diff-heading">Why Procurement Leaders Choose ARG Supply Tech</h2>
+          <p class="section-intro">Several things separate ARG Supply Tech from software-only vendors and generalist consultants. These are the capabilities that produce different outcomes.</p>
+        </div>
+
+        <div class="diff-header reveal">
+          <div class="diff-header-image">
+            <img
+              src="assets/differentiators-data-analysis.jpg"
+              alt="Abstract visualization of supplier network connections and spend data analytics"
+              loading="lazy"
+            >
+          </div>
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:1.2rem;">
+            <p style="color:var(--brand-text-secondary); font-size:0.97rem;">We treat our digital platform as a tool in service of procurement improvement, not a product to be sold and handed over. Technology without procurement expertise can automate bad processes. We make sure the process is right first.</p>
+            <p style="color:var(--brand-text-secondary); font-size:0.97rem;">Our team has spent decades working in procurement, sourcing, and supply chain roles, not just advising on them. That experience shapes how we assess your situation, how we configure the platform, and how we help your team use it effectively.</p>
+            <a href="#contact-form" class="btn btn-outline" style="align-self:flex-start;">Talk to Our Team</a>
+          </div>
+        </div>
+
+        <div class="diff-grid stagger">
+          <div class="diff-item">
+            <div class="diff-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 1a3 3 0 1 0 0 6A3 3 0 0 0 8 1zm0 8c-3.3 0-5 1.7-5 2.5V13h10v-1.5C13 10.7 11.3 9 8 9z"/></svg>
+            </div>
+            <div class="diff-text">
+              <h4>Deep Procurement Experience on the Team</h4>
+              <p>Decades of real procurement, sourcing, and supply chain roles — not just advising on them.</p>
+            </div>
+          </div>
+          <div class="diff-item">
+            <div class="diff-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 0h5v5H9V9z"/></svg>
+            </div>
+            <div class="diff-text">
+              <h4>Technology Combined With Practical Knowledge</h4>
+              <p>We make sure the process is right before automating it — so technology amplifies good work, not bad habits.</p>
+            </div>
+          </div>
+          <div class="diff-item">
+            <div class="diff-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2L13 6 8 8.8 3 6l5-2.8zM2 7.1l5 2.8V14L2 11.1V7.1zm7 2.8l5-2.8v4l-5 2.9v-4.1z"/></svg>
+            </div>
+            <div class="diff-text">
+              <h4>Structured Supplier Competition</h4>
+              <p>eAuction and eSourcing create real competitive pressure in a controlled, transparent environment.</p>
+            </div>
+          </div>
+          <div class="diff-item">
+            <div class="diff-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M1 12h2v2H1v-2zm3-4h2v6H4V8zm3-3h2v9H7V5zm3-4h2v13h-2V1zm3 5h2v8h-2V6z"/></svg>
+            </div>
+            <div class="diff-text">
+              <h4>Spend Data That Supports Better Decisions</h4>
+              <p>Category spend, supplier performance, and purchasing trends become inputs to smarter decisions, not outputs of quarterly reports.</p>
+            </div>
+          </div>
+          <div class="diff-item">
+            <div class="diff-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.5 4h1v4.5l3 1.8-.5.9-3.5-2.1V5z"/></svg>
+            </div>
+            <div class="diff-text">
+              <h4>Standardized Workflows and Controls</h4>
+              <p>Repeatable processes that work regardless of who is running them, eliminating inconsistency and wasted effort.</p>
+            </div>
+          </div>
+          <div class="diff-item">
+            <div class="diff-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm3.7 5.3l-4.5 4.5-2.9-2.9 1-1L7.2 9l3.5-3.6 1 .9z"/></svg>
+            </div>
+            <div class="diff-text">
+              <h4>Complete Transparency and Traceability</h4>
+              <p>Every approval, every bid, every sourcing decision is recorded so procurement leaders can manage with confidence.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         CLIENT OUTCOMES / CASE HIGHLIGHTS
+    ================================================= -->
+    <section id="client-outcomes" aria-labelledby="outcomes-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Client Results</span>
+          <h2 id="outcomes-heading">Real Outcomes From Real Engagements</h2>
+          <p class="section-intro">The metrics we cite reflect what has been achieved in actual client engagements. Three outcomes are worth describing in more detail.</p>
+        </div>
+
+        <div class="outcomes-grid stagger">
+          <article class="outcome-card">
+            <div class="outcome-img">
+              <img
+                src="assets/client-outcome-automotive.jpg"
+                alt="Automotive manufacturing plant with precision components on production line"
+                loading="lazy"
+              >
+            </div>
+            <div class="outcome-body">
+              <span class="outcome-tag">Automotive Sector</span>
+              <h3>Smooth Implementation Across a Complex Purchasing Function</h3>
+              <p>A client in the automotive sector adopted the ARG digital procurement platform across their purchasing function. The implementation was described as smooth and professional. The platform was found to be practical, intuitive, and well-suited for complex procurement environments where multiple categories, approval levels, and supplier relationships need to be managed in a single system.</p>
+            </div>
+          </article>
+          <article class="outcome-card">
+            <div class="outcome-img" style="background:var(--brand-panel); display:flex; align-items:center; justify-content:center;">
+              <div style="width:80px; height:80px; border-radius:50%; background:var(--brand-accent-muted); border:2px solid var(--brand-border-strong); display:flex; align-items:center; justify-content:center;">
+                <svg width="36" height="36" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="#6e276c"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2L13 6 8 8.8 3 6l5-2.8zM2 7.1l5 2.8V14L2 11.1V7.1zm7 2.8l5-2.8v4l-5 2.9v-4.1z"/></svg>
+              </div>
+            </div>
+            <div class="outcome-body">
+              <span class="outcome-tag">eAuction</span>
+              <h3>Transparency and Discipline Built Into Daily Purchasing</h3>
+              <p>An eAuction client reported that the platform introduced greater commercial transparency and meaningful discipline into their purchasing process. Over time, the solution became an integral part of how their procurement team manages supplier negotiations, rather than a tool used for one-off events.</p>
+            </div>
+          </article>
+          <article class="outcome-card">
+            <div class="outcome-img" style="background:var(--brand-panel); display:flex; align-items:center; justify-content:center;">
+              <div style="text-align:center; padding:1rem;">
+                <div style="font-family:var(--font-display); font-size:2.4rem; font-weight:700; color:var(--brand-accent); line-height:1;">30→7</div>
+                <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--brand-text-secondary); margin-top:0.3rem;">Days</div>
+              </div>
+            </div>
+            <div class="outcome-body">
+              <span class="outcome-tag">eRFQ</span>
+              <h3>Sourcing Cycle Reduced From 30 Days to 7 Days</h3>
+              <p>A client using the eRFQ module reduced their request-for-quotation cycle from 30 days to 7 days. That compression frees procurement teams from weeks of follow-up, formatting, and comparison work, and allows commercial decisions to be made while market conditions are still current.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         LEADERSHIP
+    ================================================= -->
+    <section id="leadership" aria-labelledby="leadership-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Leadership</span>
+          <h2 id="leadership-heading">Leadership With Hands-On Procurement Credentials</h2>
+          <p class="section-intro">ARG Supply Tech is led by professionals who have worked in procurement and supply chain at a senior level. The experience behind the platform is not theoretical.</p>
+        </div>
+
+        <div class="leadership-grid stagger">
+          <article class="leader-card">
+            <div class="leader-photo">
+              <img
+                src="assets/leadership-founder.jpg"
+                alt="Rahul, Founder and CEO of ARG Supply Tech"
+                loading="lazy"
+              >
+              <div class="leader-photo-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="leader-info">
+              <h3>Rahul</h3>
+              <p class="leader-role">Founder and CEO</p>
+              <p>With 25+ years in supply chain management, Rahul founded ARG Supply Tech with a clear purpose: to bring the discipline and data that large procurement teams take for granted within reach of every organization serious about improving its purchasing function. His experience spans both the operational realities of supply chain management and the strategic decisions that drive procurement performance.</p>
+            </div>
+          </article>
+          <article class="leader-card">
+            <div class="leader-photo">
+              <img
+                src="assets/leadership-procurement-pro.jpg"
+                alt="Sudhir, Senior Procurement Professional at ARG Supply Tech"
+                loading="lazy"
+              >
+              <div class="leader-photo-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="leader-info">
+              <h3>Sudhir</h3>
+              <p class="leader-role">Procurement Professional</p>
+              <p>Sudhir brings 27+ years of procurement experience gained at some of India's most respected manufacturing businesses, including Varroc Engineering, Honda Motorcycle, Yamaha India, and Tata Autocomp. He understands what procurement looks like inside complex, high-volume organizations, and that perspective shapes how ARG designs and delivers its engagements.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         INDUSTRIES CALLOUT
+    ================================================= -->
+    <section id="industries" aria-labelledby="industries-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Industries</span>
+          <h2 id="industries-heading">Built for Any Industry Where Procurement Matters</h2>
+        </div>
+
+        <div class="industries-layout">
+          <div class="industries-content reveal">
+            <p>ARG Supply Tech's platform and advisory capabilities are industry-agnostic. The underlying challenges of procurement — managing suppliers, controlling spend, compressing sourcing cycles, and maintaining approval discipline — exist across sectors and organization types.</p>
+            <p>Our clients include enterprise businesses and procurement-led organizations across industries. Whether your purchasing function covers direct materials, indirect spend, or services categories, the tools and the expertise translate.</p>
+            <p>If your organization has a meaningful procurement function and believes there is room to improve it, we are the right partner to assess where that improvement starts.</p>
+            <a href="#contact-form" class="btn btn-outline" style="margin-top:0.5rem;">Start With an Assessment</a>
+          </div>
+          <div class="industries-image reveal reveal-delay-2">
+            <img
+              src="assets/industries-enterprise-procurement.jpg"
+              alt="Modern enterprise headquarters representing multi-industry procurement applications"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         CONTACT FORM
+    ================================================= -->
+    <section id="contact-form" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-sidebar reveal">
+            <span class="section-label">Contact Us</span>
+            <h2 id="contact-heading">Start With a Conversation</h2>
+            <p>Requesting a consultation is a practical first step, not a sales process. Tell us a little about your organization and your procurement priorities, and we will come prepared to discuss where the most meaningful improvements are likely to be found.</p>
+            <p>There is no obligation and no commitment required. If the conversation is useful, we can discuss next steps together.</p>
+
+            <div class="contact-details">
+              <div class="contact-detail-item">
+                <div class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M2 3h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm6 5.4L3.3 5h9.4L8 8.4zM3 6.6V11h10V6.6l-5 3-5-3z"/></svg>
+                </div>
+                <a href="mailto:sales@argsupplytekk.com">sales@argsupplytekk.com</a>
+              </div>
+              <div class="contact-detail-item">
+                <div class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M3.5 1A1.5 1.5 0 0 0 2 2.5v11A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 12.5 1h-9zm2 3h5v1h-5V4zm0 2h5v1h-5V6zm0 2h3v1h-3V8z"/></svg>
+                </div>
+                <a href="tel:+919096971563">+91 90969 71563</a>
+              </div>
+              <div class="contact-detail-item">
+                <div class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5H1.5A1.5 1.5 0 0 1 0 14.5v-13zM2 3v2h1.5V3H2zm0 3v2h1.5V6H2zm0 3v2h1.5V9H2zM5 3v9.5h1.5V3H5zm2.5 0v2H9V3H7.5zm0 3v2H9V6H7.5zm0 3v2H9V9H7.5zM10.5 3v9.5H12V3h-1.5z"/></svg>
+                </div>
+                <a href="https://www.linkedin.com/company/arg-supply-tech/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
+              <div class="contact-detail-item">
+                <div class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.007 2.007 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.007 2.007 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31.4 31.4 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.007 2.007 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A99.788 99.788 0 0 1 7.858 2h.193zM6.4 5.209v4.818l4.157-2.408L6.4 5.209z"/></svg>
+                </div>
+                <a href="https://www.youtube.com/@ARGSupplyTekk" target="_blank" rel="noopener noreferrer">YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card reveal reveal-delay-2">
+            <form id="leadForm" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="fname">Name <span style="color:var(--brand-accent-2)">*</span></label>
+                  <input type="text" id="fname" name="name" placeholder="Your full name" required autocomplete="name">
+                </div>
+                <div class="form-field">
+                  <label for="femail">Email <span style="color:var(--brand-accent-2)">*</span></label>
+                  <input type="email" id="femail" name="email" placeholder="your@email.com" required autocomplete="email">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="fphone">Phone</label>
+                  <input type="tel" id="fphone" name="phone" placeholder="+91 00000 00000" autocomplete="tel">
+                </div>
+                <div class="form-field">
+                  <label for="fcompany">Company</label>
+                  <input type="text" id="fcompany" name="company" placeholder="Your organization" autocomplete="organization">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="fmessage">Message <span style="color:var(--brand-accent-2)">*</span></label>
+                <textarea id="fmessage" name="message" placeholder="Describe your procurement challenges or what you'd like to discuss..." required></textarea>
+              </div>
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary" id="formSubmitBtn">
+                  Request a Consultation
+                </button>
+              </div>
+              <div class="form-message" id="formMessage" role="alert" aria-live="assertive"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================
+       CONSTANTS
+    ===================================================== */
+    const PROJECT_ID = "arg-supply-tech";
+
+    /* =====================================================
+       SCROLL REVEAL — IntersectionObserver
+    ===================================================== */
+    (function () {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal, .stagger').forEach(el => io.observe(el));
+    })();
+
+    /* =====================================================
+       ANIMATION PAUSE WHEN TAB HIDDEN
+    ===================================================== */
+    document.addEventListener('visibilitychange', () => {
+      document.body.classList.toggle('paused', document.hidden);
+    });
+
+    /* =====================================================
+       INTERACTIVE MOMENT — HOLD DIAL
+    ===================================================== */
+    (function () {
+      const dial = document.getElementById('holdDial');
+      const progress = document.getElementById('dialProgress');
+      const pct = document.getElementById('dialPct');
+      const hint = document.getElementById('holdHint');
+      const result = document.getElementById('holdResult');
+
+      const CIRCUMFERENCE = 490;
+      let holding = false;
+      let fillVal = 0;
+      let releaseInterval = null;
+      let holdInterval = null;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reducedMotion) {
+        // Show completed state immediately
+        updateDial(1);
+        result.classList.add('visible');
+        hint.textContent = 'Procurement pressure, applied.';
+        return;
+      }
+
+      function updateDial(fraction) {
+        const f = Math.max(0, Math.min(1, fraction));
+        const offset = CIRCUMFERENCE * (1 - f);
+        progress.style.strokeDashoffset = offset;
+        pct.textContent = Math.round(f * 100) + '%';
+      }
+
+      function startHold() {
+        if (fillVal >= 1) return;
+        holding = true;
+        hint.textContent = 'Keep holding...';
+        if (releaseInterval) { clearInterval(releaseInterval); releaseInterval = null; }
+        holdInterval = setInterval(() => {
+          fillVal = Math.min(1, fillVal + 0.02);
+          updateDial(fillVal);
+          if (fillVal >= 1) {
+            clearInterval(holdInterval);
+            holding = false;
+            hint.textContent = 'Procurement pressure, applied.';
+            result.classList.add('visible');
+          }
+        }, 50);
+      }
+
+      function endHold() {
+        if (fillVal >= 1) return;
+        holding = false;
+        if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+        if (fillVal < 1) {
+          hint.textContent = 'Press and hold to start';
+          releaseInterval = setInterval(() => {
+            fillVal = Math.max(0, fillVal - 0.04);
+            updateDial(fillVal);
+            if (fillVal <= 0) {
+              clearInterval(releaseInterval);
+              releaseInterval = null;
+            }
+          }, 40);
+        }
+      }
+
+      // Mouse
+      dial.addEventListener('mousedown', (e) => { e.preventDefault(); startHold(); });
+      window.addEventListener('mouseup', endHold);
+
+      // Touch
+      dial.addEventListener('touchstart', (e) => { e.preventDefault(); startHold(); }, { passive: false });
+      dial.addEventListener('touchend', endHold);
+      dial.addEventListener('touchcancel', endHold);
+
+      // Keyboard
+      dial.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); startHold(); }
+      });
+      dial.addEventListener('keyup', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') { endHold(); }
+      });
+    })();
+
+    /* =====================================================
+       CONTACT FORM — SUBMIT TO API
+    ===================================================== */
+    (function () {
+      const form = document.getElementById('leadForm');
+      const msgEl = document.getElementById('formMessage');
+      const btn = document.getElementById('formSubmitBtn');
+
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        msgEl.className = 'form-message';
+        msgEl.textContent = '';
+        msgEl.style.display = 'none';
+
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+
+        if (!name || !email || !message) {
+          msgEl.textContent = 'Please fill in your name, email, and message.';
+          msgEl.className = 'form-message error';
+          msgEl.style.display = 'block';
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+
+        try {
+          const res = await fetch('https://studio.b2botix.ai/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              projectId: PROJECT_ID,
+              name,
+              email,
+              phone: form.phone ? form.phone.value.trim() : '',
+              company: form.company ? form.company.value.trim() : '',
+              message
+            })
+          });
+
+          if (res.ok) {
+            msgEl.textContent = 'Thank you — we have received your request. Someone from our team will be in touch shortly.';
+            msgEl.className = 'form-message success';
+            msgEl.style.display = 'block';
+            form.reset();
+          } else {
+            let errText = 'Something went wrong. Please try again or email us directly.';
+            try {
+              const data = await res.json();
+              if (data && data.error) errText = data.error;
+            } catch (_) {}
+            msgEl.textContent = errText;
+            msgEl.className = 'form-message error';
+            msgEl.style.display = 'block';
+          }
+        } catch (err) {
+          msgEl.textContent = 'Could not connect. Please email us at sales@argsupplytekk.com.';
+          msgEl.className = 'form-message error';
+          msgEl.style.display = 'block';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Request a Consultation';
+        }
+      });
+    })();
+
+    /* =====================================================
+       SMOOTH SCROLL FOR ANCHOR CTAs
+    ===================================================== */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script><footer id="footer">
+  <style>
+    #footer {
+      background: var(--brand-fg, #161719);
+      color: var(--brand-bg, #dee2e6);
+      font-family: var(--font-body, system-ui, sans-serif);
+      padding: 4rem 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent, #6e276c), var(--brand-accent-2, #ee3420), var(--brand-accent, #6e276c));
+      background-size: 200% 100%;
+      animation: footer-stripe 6s linear infinite;
+    }
+
+    @keyframes footer-stripe {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #footer::before {
+        animation: none;
+        background-position: 0% 0%;
+      }
+    }
+
+    #footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    #footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+      gap: 3rem 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    #footer-brand {}
+
+    #footer-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      height: 44px;
+      margin-bottom: 1.25rem;
+    }
+
+    #footer-logo-wrap img {
+      height: 100%;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      display: block;
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+
+    #footer-tagline {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: rgba(222, 226, 230, 0.72);
+      margin: 0 0 1.5rem;
+      max-width: 28ch;
+    }
+
+    #footer-social {
+      display: flex;
+      gap: 0.75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #footer-social li a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      border: 1px solid rgba(222, 226, 230, 0.18);
+      color: rgba(222, 226, 230, 0.75);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    #footer-social li a:hover {
+      border-color: var(--brand-accent, #6e276c);
+      color: #fff;
+      background: var(--brand-accent, #6e276c);
+    }
+
+    .footer-col-heading {
+      font-family: var(--font-display, system-ui, sans-serif);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent, #6e276c);
+      margin: 0 0 1.1rem;
+    }
+
+    .footer-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer-nav-list li a {
+      font-size: 0.85rem;
+      color: rgba(222, 226, 230, 0.7);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      display: inline-block;
+    }
+
+    .footer-nav-list li a:hover {
+      color: var(--brand-bg, #dee2e6);
+    }
+
+    #footer-contact-col {}
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-contact-icon {
+      flex-shrink: 0;
+      width: 18px;
+      margin-top: 1px;
+      opacity: 0.55;
+    }
+
+    .footer-contact-text {
+      font-size: 0.85rem;
+      color: rgba(222, 226, 230, 0.72);
+      line-height: 1.5;
+    }
+
+    .footer-contact-text a {
+      color: rgba(222, 226, 230, 0.72);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-contact-text a:hover {
+      color: var(--brand-bg, #dee2e6);
+    }
+
+    #footer-bottom {
+      border-top: 1px solid rgba(222, 226, 230, 0.1);
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    #footer-copy {
+      font-size: 0.78rem;
+      color: rgba(222, 226, 230, 0.4);
+      margin: 0;
+    }
+
+    #footer-bottom-right {
+      font-size: 0.78rem;
+      color: rgba(222, 226, 230, 0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      #footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem 2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #footer {
+        padding: 3rem 1.25rem 1.75rem;
+      }
+
+      #footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      #footer-tagline {
+        max-width: 100%;
+      }
+
+      #footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+
+  <div id="footer-inner">
+    <div id="footer-grid">
+
+      <!-- Brand column -->
+      <div id="footer-brand">
+        <a href="/" aria-label="ARG Supply Tech — Home">
+          <div id="footer-logo-wrap">
+            <img
+              src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/arg-supply-tech.png"
+              alt="ARG Supply Tech"
+            >
+          </div>
+        </a>
+        <p id="footer-tagline">Transforming supply chain operations through AI-driven intelligence, real-time visibility, and precision procurement.</p>
+        <ul id="footer-social" role="list">
+          <li>
+            <a href="https://www.linkedin.com/company/arg-supply-tech/" target="_blank" rel="noopener noreferrer" aria-label="ARG Supply Tech on LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.91 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@ARGSupplyTekk" target="_blank" rel="noopener noreferrer" aria-label="ARG Supply Tech on YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.6 12 3.6 12 3.6s-7.54 0-9.38.45A3.02 3.02 0 0 0 .5 6.19C.06 8.05 0 12 0 12s.06 3.95.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.46 20.4 12 20.4 12 20.4s7.54 0 9.38-.45a3.02 3.02 0 0 0 2.12-2.14C23.94 15.95 24 12 24 12s-.06-3.95-.5-5.81zM9.6 15.6V8.4l6.27 3.6-6.27 3.6z"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Navigation column -->
+      <div>
+        <p class="footer-col-heading">Navigate</p>
+        <ul class="footer-nav-list" role="list">
+          <li><a href="#pain-points">The Problem</a></li>
+          <li><a href="#positioning-overview">Our Approach</a></li>
+          <li><a href="#services">Solutions</a></li>
+          <li><a href="#proof-metrics">Impact Numbers</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+        </ul>
+      </div>
+
+      <!-- More nav column -->
+      <div>
+        <p class="footer-col-heading">More</p>
+        <ul class="footer-nav-list" role="list">
+          <li><a href="#differentiators">Why ARG</a></li>
+          <li><a href="#client-outcomes">Client Results</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#contact-form">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact column -->
+      <div id="footer-contact-col">
+        <p class="footer-col-heading">Contact</p>
+
+        <div class="footer-contact-item">
+          <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <p class="footer-contact-text">
+            <a href="mailto:sales@argsupplytekk.com">sales@argsupplytekk.com</a>
+          </p>
+        </div>
+
+        <div class="footer-contact-item">
+          <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l.88-.88a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <p class="footer-contact-text">
+            <a href="tel:+919096971563">+91 90969 71563</a>
+          </p>
+        </div>
+
+        <a href="#contact-form" style="display:inline-flex;align-items:center;justify-content:center;margin-top:0.75rem;padding:0.6rem 1.25rem;background:var(--brand-accent,#6e276c);color:#fff;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;border-radius:4px;border:2px solid var(--brand-accent,#6e276c);transition:background 0.2s ease,border-color 0.2s ease;"
+           onmouseover="this.style.background='var(--brand-accent-2,#ee3420)';this.style.borderColor='var(--brand-accent-2,#ee3420)';"
+           onmouseout="this.style.background='var(--brand-accent,#6e276c)';this.style.borderColor='var(--brand-accent,#6e276c)';">
+          Get in Touch
+        </a>
+      </div>
+
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copy">&copy; <span id="footer-year"></span> ARG Supply Tech. All rights reserved.</p>
+      <div id="footer-bottom-right">Built for supply chain excellence.</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Smooth scroll for footer anchor links
+      var footerLinks = document.querySelectorAll('#footer a[href^="#"]');
+      footerLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var hash = link.getAttribute('href');
+          if (!hash || hash === '#') return;
+          var el = document.querySelector(hash);
+          if (!el) return;
+          e.preventDefault();
+          var nav = document.getElementById('nav');
+          var navHeight = nav ? nav.offsetHeight : 72;
+          var top = el.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+</footer>
+</body>
+</html>
+
