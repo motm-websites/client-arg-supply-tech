@@ -2637,6 +2637,7 @@
       const pct = document.getElementById('dialPct');
       const hint = document.getElementById('holdHint');
       const result = document.getElementById('holdResult');
+      if (!dial || !progress || !pct || !hint || !result) return;
 
       const CIRCUMFERENCE = 490;
       let holding = false;
